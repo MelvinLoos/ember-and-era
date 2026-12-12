@@ -1,1 +1,10 @@
 .tokenade/
+.playwright-mcp/
+
+# Impeccable working files (keep design.json and surfaces/)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/fonts/
+.impeccable/live/
+.impeccable/build/

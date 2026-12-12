@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:08:42.680149+00:00",
+  "title": "Design System: Ember & Era",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "board",
+        "displayName": "Linen board",
+        "canonical": "#eadcbf",
+        "tonalRamp": [
+          "#322a1b",
+          "#604b20",
+          "#8a6c2d",
+          "#b48d3b",
+          "#caa75e",
+          "#d9c08c",
+          "#e8d9ba",
+          "#f6f4ee"
+        ]
+      },
+      "board-deep": {
+        "role": "board-deep",
+        "displayName": "Board, worn",
+        "canonical": "#dfcda6",
+        "tonalRamp": [
+          "#312a1b",
+          "#5e4b22",
+          "#876c31",
+          "#b08d3f",
+          "#c6a661",
+          "#d7c08e",
+          "#e7d9bb",
+          "#f6f4ef"
+        ]
+      },
+      "board-light": {
+        "role": "board-light",
+        "displayName": "Card stock",
+        "canonical": "#f5ecd6",
+        "tonalRamp": [
+          "#342c18",
+          "#675019",
+          "#947324",
+          "#c1962f",
+          "#d5af53",
+          "#e1c684",
+          "#edddb5",
+          "#f7f4ee"
+        ]
+      },
+      "board-edge": {
+        "role": "board-edge",
+        "displayName": "Board edge",
+        "canonical": "#c4ad80",
+        "tonalRamp": [
+          "#2f291e",
+          "#574728",
+          "#7d673a",
+          "#a4864c",
+          "#bba16d",
+          "#cebc97",
+          "#e2d7c0",
+          "#f5f3ef"
+        ]
+      },
+      "pine-ink": {
+        "role": "pine-ink",
+        "displayName": "Pine ink",
+        "canonical": "#2f4a3a",
+        "tonalRamp": [
+          "#212b25",
+          "#324e3d",
+          "#477058",
+          "#5d9373",
+          "#7cac8f",
+          "#a1c4af",
+          "#c7dbcf",
+          "#f1f4f2"
+        ]
+      },
+      "pine-ink-soft": {
+        "role": "pine-ink-soft",
+        "displayName": "Pine ink, soft",
+        "canonical": "#4d6455",
+        "tonalRamp": [
+          "#232925",
+          "#37483d",
+          "#506858",
+          "#688773",
+          "#86a290",
+          "#a9bcaf",
+          "#cbd7cf",
+          "#f1f3f2"
+        ]
+      },
+      "pine-ink-faint": {
+        "role": "pine-ink-faint",
+        "displayName": "Pine ink, faint",
+        "canonical": "#8f9884",
+        "tonalRamp": [
+          "#262824",
+          "#40453a",
+          "#5d6454",
+          "#79826d",
+          "#959d8a",
+          "#b3b9ac",
+          "#d2d5cd",
+          "#f2f3f2"
+        ]
+      },
+      "ember": {
+        "role": "ember",
+        "displayName": "Ember wood",
+        "canonical": "#d9792b",
+        "tonalRamp": [
+          "#362516",
+          "#6c3b13",
+          "#9c551c",
+          "#cb6f24",
+          "#de8c49",
+          "#e8ad7d",
+          "#f1ceb1",
+          "#f8f2ed"
+        ]
+      },
+      "ember-deep": {
+        "role": "ember-deep",
+        "displayName": "Ember, charred",
+        "canonical": "#8e4714",
+        "tonalRamp": [
+          "#382315",
+          "#703810",
+          "#a15017",
+          "#d2691e",
+          "#e58743",
+          "#eca979",
+          "#f4cbaf",
+          "#f8f1ec"
+        ]
+      },
+      "spent": {
+        "role": "spent",
+        "displayName": "Spent supply",
+        "canonical": "#bba67c",
+        "tonalRamp": [
+          "#2e291f",
+          "#54462c",
+          "#79653f",
+          "#9e8452",
+          "#b69f72",
+          "#cbbb9a",
+          "#e0d6c3",
+          "#f5f3f0"
+        ]
+      },
+      "mustard": {
+        "role": "mustard",
+        "displayName": "Mustard highlight",
+        "canonical": "#f3c94b",
+        "tonalRamp": [
+          "#3a3012",
+          "#785c08",
+          "#ac840b",
+          "#e1ac0f",
+          "#f2c336",
+          "#f5d470",
+          "#f9e5a9",
+          "#f9f6ec"
+        ]
+      },
+      "short": {
+        "role": "short",
+        "displayName": "Shortfall red",
+        "canonical": "#a8321f",
+        "tonalRamp": [
+          "#361b16",
+          "#6c2014",
+          "#9b2e1d",
+          "#ca3c25",
+          "#de5f4a",
+          "#e78c7e",
+          "#f1bab2",
+          "#f8eeed"
+        ]
+      },
+      "res-food": {
+        "role": "res-food",
+        "displayName": "Food dye",
+        "canonical": "#5f9a3a",
+        "tonalRamp": [
+          "#24311c",
+          "#395d23",
+          "#528532",
+          "#6bae42",
+          "#89c463",
+          "#abd590",
+          "#cce6bc",
+          "#f1f6ef"
+        ]
+      },
+      "res-wood": {
+        "role": "res-wood",
+        "displayName": "Wood dye",
+        "canonical": "#8a5a2b",
+        "tonalRamp": [
+          "#32261a",
+          "#613f1e",
+          "#8c5b2c",
+          "#b77739",
+          "#cc935c",
+          "#dbb28a",
+          "#e9d1b9",
+          "#f6f2ee"
+        ]
+      },
+      "res-stone": {
+        "role": "res-stone",
+        "displayName": "Stone dye",
+        "canonical": "#9c978f",
+        "tonalRamp": [
+          "#282725",
+          "#44413c",
+          "#615d56",
+          "#7f7a70",
+          "#9a958d",
+          "#b7b4ae",
+          "#d4d2ce",
+          "#f3f2f2"
+        ]
+      },
+      "res-clay": {
+        "role": "res-clay",
+        "displayName": "Clay dye",
+        "canonical": "#c4602f",
+        "tonalRamp": [
+          "#342118",
+          "#673219",
+          "#944924",
+          "#c15f2e",
+          "#d67d52",
+          "#e1a284",
+          "#edc7b5",
+          "#f7f1ee"
+        ]
+      },
+      "res-bronze": {
+        "role": "res-bronze",
+        "displayName": "Bronze dye",
+        "canonical": "#d4a227",
+        "tonalRamp": [
+          "#362d16",
+          "#6c5214",
+          "#9b761d",
+          "#ca9b25",
+          "#deb34a",
+          "#e7c97e",
+          "#f1deb1",
+          "#f8f4ed"
+        ]
+      },
+      "night": {
+        "role": "night",
+        "displayName": "Night",
+        "canonical": "#1b1a26",
+        "tonalRamp": [
+          "#23222b",
+          "#36344c",
+          "#4d4b6d",
+          "#65618e",
+          "#8380a8",
+          "#a7a4c1",
+          "#cac8da",
+          "#f1f1f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Site card titles."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Available supply on tracks."
+      },
+      "tile-title": {
+        "displayName": "Tile title",
+        "purpose": "Choice tiles, tribe heading, toasts."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and coach text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Effects, costs, meter labels, buttons."
+      }
+    },
+    "shadows": [
+      {
+        "name": "control",
+        "value": "0 2px 4px rgba(60, 40, 12, 0.22)",
+        "purpose": "Buttons and tiles at rest."
+      },
+      {
+        "name": "control-hover",
+        "value": "0 8px 14px rgba(60, 40, 12, 0.22)",
+        "purpose": "Hovered tile."
+      },
+      {
+        "name": "floating",
+        "value": "0 16px 40px rgba(12, 10, 24, 0.42)",
+        "purpose": "Site card over the valley."
+      },
+      {
+        "name": "toast",
+        "value": "0 6px 18px rgba(12, 10, 24, 0.35)",
+        "purpose": "Toasts and coach."
+      },
+      {
+        "name": "board-lip",
+        "value": "0 -8px 20px rgba(10, 8, 22, 0.4)",
+        "purpose": "Board top edge over the valley."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Card rise, meter markers, toasts, valley lift."
+      },
+      {
+        "name": "press",
+        "value": "transform 0.08s",
+        "purpose": "Button press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1180px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary board action.",
+      "html": "<button class=\"ds-btn\">Recall all</button>",
+      "css": ".ds-btn{min-height:40px;padding:0 14px;border:2px solid #2f4a3a;border-radius:10px;background:#f5ecd6;color:#2f4a3a;font:600 14px Signika,system-ui,sans-serif;box-shadow:0 2px 4px rgba(60,40,12,.22);cursor:pointer;transition:transform .08s,background-color .15s}.ds-btn:hover{background:#fffaf0}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #2f4a3a;outline-offset:2px;box-shadow:0 0 0 6px #f3c94b}"
+    },
+    {
+      "name": "Ink button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary board action.",
+      "html": "<button class=\"ds-btn-ink\">Place a worker</button>",
+      "css": ".ds-btn-ink{min-height:40px;padding:0 14px;border:2px solid #2f4a3a;border-radius:10px;background:#2f4a3a;color:#f5ecd6;font:600 14px Signika,system-ui,sans-serif;cursor:pointer;transition:transform .08s,background-color .15s}.ds-btn-ink:hover{background:#395a47}.ds-btn-ink:active{transform:translateY(1px)}.ds-btn-ink:focus-visible{outline:3px solid #2f4a3a;outline-offset:2px;box-shadow:0 0 0 6px #f3c94b}"
+    },
+    {
+      "name": "Armed button",
+      "kind": "button",
+      "refersTo": "button-armed",
+      "description": "Second tap of a destructive action.",
+      "html": "<button class=\"ds-btn-armed\">Tap again to reset</button>",
+      "css": ".ds-btn-armed{min-height:40px;padding:0 14px;border:2px solid #a8321f;border-radius:10px;background:#a8321f;color:#fff6ea;font:600 14px Signika,system-ui,sans-serif;cursor:pointer}.ds-btn-armed:active{transform:translateY(1px)}.ds-btn-armed:focus-visible{outline:3px solid #2f4a3a;outline-offset:2px}"
+    },
+    {
+      "name": "Resource track",
+      "kind": "custom",
+      "refersTo": "track-cell",
+      "description": "Flow readout: spent, available, short.",
+      "html": "<div class=\"ds-track\"><span class=\"ds-name\">Food</span><b>4</b><span class=\"ds-cells\"><i class=\"us\"></i><i class=\"us\"></i><i class=\"av\"></i><i class=\"av\"></i><i class=\"av\"></i><i class=\"av\"></i><i></i><i></i><i></i><i></i></span><small>6 in \u00b7 2 used</small></div>",
+      "css": ".ds-track{display:grid;grid-template-columns:70px 36px 1fr auto;gap:10px;align-items:center;font:600 14px Signika,sans-serif;color:#2f4a3a;background:#eadcbf;padding:10px}.ds-track b{font:700 26px 'Pixelify Sans',monospace;text-align:right}.ds-cells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.ds-cells i{height:20px;border:1.5px solid #8f9884;border-radius:3px;background:#f5ecd6}.ds-cells i.av{background:#5f9a3a;border-color:rgba(30,24,12,.45)}.ds-cells i.us{background:#bba67c;border-color:#4d6455}.ds-track small{font:400 12.5px Signika,sans-serif;color:#4d6455}"
+    },
+    {
+      "name": "Choice tile",
+      "kind": "card",
+      "refersTo": "choice-tile",
+      "description": "A structure or branch to commit supply to.",
+      "html": "<button class=\"ds-tile\"><span class=\"ds-t\">Clear-Cut Saw Pit</span><span class=\"ds-e\">+5 wood per worker</span><span class=\"ds-c\">Commits 3 wood \u00b7 3 stone</span></button>",
+      "css": ".ds-tile{display:flex;flex-direction:column;gap:6px;text-align:left;width:260px;padding:11px 12px 12px;background:#eadcbf;border:2px solid #2f4a3a;border-radius:12px;color:#2f4a3a;box-shadow:0 2px 4px rgba(60,40,12,.2);cursor:pointer;transition:transform .14s cubic-bezier(.16,1,.3,1),box-shadow .14s}.ds-tile:hover,.ds-tile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 14px rgba(60,40,12,.22);background:#f1e5c9}.ds-tile:active{transform:translateY(1px)}.ds-t{font:700 18px 'Pixelify Sans',monospace}.ds-e{font:600 13.5px Signika,sans-serif}.ds-c{font:400 13px Signika,sans-serif;border-top:1.5px dashed #8f9884;padding-top:8px}"
+    },
+    {
+      "name": "Meeple",
+      "kind": "custom",
+      "refersTo": "button",
+      "description": "An idle tribe member; drag or tap to place.",
+      "html": "<button class=\"ds-meeple\" aria-label=\"Idle tribe member\"><svg viewBox=\"0 0 24 28\"><path d=\"M12 1.2a4.7 4.7 0 0 0-4.7 4.7c0 1.6.8 3 2 3.9C5.6 10.5 1.4 11.8 1.4 14.4c0 1.5 1.6 2 3.9 2.1L3.9 26a1 1 0 0 0 1 1.1h5.2L12 22l1.9 5.1h5.2a1 1 0 0 0 1-1.1l-1.4-9.5c2.3-.1 3.9-.6 3.9-2.1 0-2.6-4.2-3.9-7.9-4.6 1.2-.9 2-2.3 2-3.9A4.7 4.7 0 0 0 12 1.2z\"/></svg></button>",
+      "css": ".ds-meeple{width:30px;height:36px;border:0;background:none;padding:0;cursor:grab}.ds-meeple svg{width:100%;height:100%;fill:#d9792b;stroke:#8e4714;stroke-width:1;filter:drop-shadow(0 2px 1px rgba(60,30,6,.45));transition:transform .15s}.ds-meeple:hover svg{transform:translateY(-2px)}.ds-meeple:focus-visible{outline:3px solid #2f4a3a;border-radius:6px}"
+    },
+    {
+      "name": "Era pill",
+      "kind": "chip",
+      "refersTo": "era-pill",
+      "description": "Current era on the board strip.",
+      "html": "<span class=\"ds-era\"><b>I</b>Caveman Dawn</span>",
+      "css": ".ds-era{display:inline-flex;align-items:center;gap:8px;border:2px solid #2f4a3a;border-radius:999px;padding:3px 12px 3px 3px;background:#f5ecd6;color:#2f4a3a;font:600 14px Signika,sans-serif}.ds-era b{display:grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;background:#2f4a3a;color:#f5ecd6;font:700 15px 'Pixelify Sans',monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The player board under the valley",
+    "overview": "Numbers and decisions live on a printed worker-placement board; consequences live in a pixel valley above it.",
+    "keyCharacteristics": [
+      "Linen board and pine ink",
+      "Ember meeples as the brand accent",
+      "Pixelify for the valley's voice, Signika for rules",
+      "Earth cutaway with slot discs printed into the soil"
+    ],
+    "rules": [
+      {
+        "name": "Board holds numbers, valley holds consequence",
+        "body": "Never put a figure in the valley that the board does not also show.",
+        "section": "colors"
+      },
+      {
+        "name": "Mirrored branches",
+        "body": "Industrial option left, symbiotic right, with a pine axis between.",
+        "section": "elevation"
+      },
+      {
+        "name": "Phase names beside colour",
+        "body": "Meters and tracks always print their state in words.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Generate effect copy from catalog data.",
+      "Draw valley art at integer pixels in the low-res buffer."
+    ],
+    "donts": [
+      "Gold trim, coin icons, glossy pills.",
+      "Hard offset shadows or CSS bevels faking thickness.",
+      "Ember behind small text."
+    ]
+  }
+}
