@@ -97,7 +97,11 @@ function computePalette(sky) {
         soil3: '#33231a',
         soil4: '#261a14',
         water: mix('#4a5a58', '#2f7192', e),
-        waterL: mix('#7c8a80', '#86c6d4', e)
+        waterL: mix('#7c8a80', '#86c6d4', e),
+        folkSkin: rgb(mixA(hex('#c9a27e'), horizon, 0.5)),
+        folkShade: rgb(mixA(hex('#2f4a3a'), horizon, 0.45)),
+        folkEmber: rgb(mixA(hex('#d9792b'), horizon, 0.3)),
+        folkTunic: ['#8a5a32', '#3f7a6e', '#b06a2a'].map(c => rgb(mixA(hex(c), horizon, 0.5)))
     };
 }
 
@@ -154,13 +158,13 @@ function renderWorld() {
     }
     drawBgBuildings(2, 0.42, GY - 40, 13, 4.1);
     // near meadow
-    ridge(0.7, GY - 16, 6, 7.7, pal.near, pal.nearRim, false);
+    ridge(BG_RIDGE.f, GY + BG_RIDGE.base, BG_RIDGE.amp, BG_RIDGE.seed, pal.near, pal.nearRim, false);
     if (Game.ecology > -20) for (const d of Game.deer) {
-        const px = Math.round(d.x - Game.cam.x * 0.7 + W / 2 - d.x * 0.3 + d.x * 0.3);
         const lx = Math.round((d.x - Game.cam.x) * 0.7 + W / 2);
         if (lx < -8 || lx > W + 8) continue;
-        deer(lx, ridgeY(d.x * 0.7 / 0.7, GY - 16, 6, 7.7) + 1, d.vx > 0 ? 1 : -1, d.phase);
+        deer(lx, ridgeY(d.x * BG_RIDGE.f, GY + BG_RIDGE.base, BG_RIDGE.amp, BG_RIDGE.seed) + 1, d.vx > 0 ? 1 : -1, d.phase);
     }
+    bgVillagers(W, GY, HEARTH_STAGES[hearth().stageId].era);
 
     // the play plane
     view.left = Math.round(Game.cam.x - W / 2);
@@ -211,13 +215,6 @@ function renderWorld() {
         const x = s.x - L;
         if (x < -40 || x > W + 40) continue;
         drawSite(s, x, GY);
-    }
-    // people
-    const era = HEARTH_STAGES[hearth().stageId].era;
-    for (const n of Game.npcs) {
-        const x = Math.round(n.x - L);
-        if (x < -6 || x > W + 6) continue;
-        villager(x, GY, n, era);
     }
     // particles (world)
     for (const p of Game.particles) {
@@ -432,33 +429,35 @@ function under(s, x, GY) {
     }
 }
 
-function villager(x, GY, n, era) {
-    const walk = n.state === 'walking';
-    const bob = walk ? (Math.sin(n.phase) > 0 ? 1 : 0) : 0;
-    const y = GY - bob;
-    const f = n.facing;
-    const tunic = era === 1 ? '#8a5a32' : era === 2 ? '#3f7a6e' : '#b06a2a';
-    const tunicD = era === 1 ? '#6a4224' : era === 2 ? '#2e5c52' : '#8a501e';
-    // legs
-    const st = walk ? (Math.sin(n.phase) > 0 ? 1 : -1) : 0;
-    R(x - 1 + (st > 0 ? -1 : 0), y - 3, 1, 3, '#3a2a20');
-    R(x + 1 + (st < 0 ? 1 : 0), y - 3, 1, 3, '#3a2a20');
-    // body
-    R(x - 1, y - 7, 3, 4, tunic);
-    R(x + (f > 0 ? -1 : 1), y - 7, 1, 4, tunicD);
-    // head
-    R(x - 1, y - 10, 3, 3, '#e3b98e');
-    R(x - 1, y - 11, 3, 1, '#3a2418');
-    R(x + (f > 0 ? -1 : 1), y - 10, 1, 1, '#3a2418');
-    R(x + (f > 0 ? 1 : -1), y - 9, 1, 1, '#2a1a12');
-    // tool
-    if (n.state === 'working') {
-        const up = Math.sin(n.swing) > 0;
-        const tx = x + f * 2;
-        if (up) { R(tx, y - 11, 1, 4, '#7a5030'); R(tx - f, y - 12, 2, 1, '#bdb6aa'); }
-        else { R(tx, y - 6, f * 3 || 1, 1, '#7a5030'); R(tx + f * 3, y - 7, 1, 2, '#bdb6aa'); }
-    } else if (n.siteId === null && !walk) {
-        R(x + f * 2, y - 6, 1, 1, '#e3b98e');
+// ---- ridge villagers: 3x5 buffer-pixel figures on the near-meadow ridge, integer coords only ----
+function ridgeFolk(x, y, n, era, k) {
+    const walk = n.state === 'walking', work = n.state === 'working';
+    const step = walk && Math.sin(n.phase + k * 2) > 0 ? 1 : 0;
+    const f = n.facing || 1;
+    R(x - 1 + step, y - 2, 1, 2, pal.folkShade);
+    R(x + 1 - step, y - 2, 1, 2, pal.folkShade);
+    R(x - 1, y - 4, 3, 2, pal.folkTunic[era - 1] || pal.folkTunic[0]);
+    R(x + (f > 0 ? -1 : 1), y - 4, 1, 2, pal.folkShade);
+    R(x, y - 5, 1, 1, pal.folkSkin);
+    if (work) {
+        const site = Game.sites.find(s => s.id === n.siteId);
+        const warm = site && (site.kind === 'hearth' || site.buildingId === 'kiln');
+        R(x + f * 2, Math.sin(n.swing + k) > 0 ? y - 6 : y - 4, 1, 1, warm ? pal.folkEmber : pal.folkShade);
+    } else if (walk && n.siteId) {
+        const site = Game.sites.find(s => s.id === n.siteId);
+        const yl = site && siteStats(site).yields;
+        const r = yl && RES.find(q => yl[q] > 0);
+        if (r) R(x - f * 2, y - 4, 1, 1, rgb(mixA(hex(RES_META[r].color), pal.bandsRaw[6], 0.5)));
+    }
+}
+
+function bgVillagers(W, GY, era) {
+    const B = BG_RIDGE;
+    for (const n of Game.npcs) {
+        const sx = Math.round((n.x - Game.cam.x) * B.f + W / 2);
+        if (sx < -12 || sx > W + 12) continue;
+        const y = ridgeY(n.x * B.f, GY + B.base, B.amp, B.seed) + 1;
+        for (let k = 0; k < BG_VILLAGERS_PER_WORKER; k++) ridgeFolk(sx - k * 4 * (n.facing || 1), y, n, era, k);
     }
 }
 

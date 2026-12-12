@@ -2,6 +2,12 @@
 // ---------------------------------------------------------------------------
 // Simulation
 // ---------------------------------------------------------------------------
+// Villagers live on the near-meadow ridge behind the play plane, not on the 1.0x ground line.
+const BG_RIDGE = { f: 0.7, base: -16, amp: 6, seed: 7.7 };
+const BG_VILLAGERS_PER_WORKER = 1;     // ridge figures drawn per meeple; raise gently to thicken the settlement
+const BG_WALK = 14;                    // idle stroll speed (world units/s)
+const BG_COMMUTE = [30, 36];           // walk-to-site speed: cave era, later eras
+const BG_SLOT_OFFSETS = [-26, 26, -34, 34]; // beside the site, not hidden behind it
 let meterClock = 0;
 function update(dt) {
     Game.time += dt;
@@ -26,22 +32,22 @@ function update(dt) {
     } else if (!drag.active) Game.cam.x += Game.cam.vx * dt;
     Game.cam.x = clamp(Game.cam.x, minX, maxX);
 
-    // workers
-    const speed = hearth().stageId === 'cave_fire' ? 42 : 52;
+    // workers: positions are world x, drawn projected onto the near-meadow ridge (see bgVillagers)
+    const speed = hearth().stageId === 'cave_fire' ? BG_COMMUTE[0] : BG_COMMUTE[1];
     for (const n of Game.npcs) {
         if (!n.siteId) {
             const goal = HEARTH_X + n.home;
             const d = goal - n.x;
-            if (Math.abs(d) > 2) { n.facing = Math.sign(d); n.x += n.facing * 20 * dt; n.phase += dt * 9; n.state = 'walking'; }
-            else { n.state = 'idle'; n.phase += dt * 2; if (Math.random() < 0.004) n.home = (Math.random() - 0.5) * 40; }
+            if (Math.abs(d) > 2) { n.facing = Math.sign(d); n.x += n.facing * BG_WALK * dt; n.phase += dt * 6; n.state = 'walking'; }
+            else { n.state = 'idle'; n.phase += dt * 1.5; if (Math.random() < 0.004) n.home = (Math.random() - 0.5) * 40; }
         } else {
             const site = Game.sites.find(s => s.id === n.siteId);
             if (!site) { n.siteId = null; continue; }
-            const off = [-9, 9, -15, 15][n.slot % 4];
+            const off = BG_SLOT_OFFSETS[n.slot % BG_SLOT_OFFSETS.length];
             const goal = site.x + off;
             const d = goal - n.x;
-            if (Math.abs(d) > 2) { n.state = 'walking'; n.facing = Math.sign(d); n.x += n.facing * speed * dt; n.phase += dt * 12; }
-            else { n.state = 'working'; n.facing = off < 0 ? 1 : -1; n.swing += dt * 5; }
+            if (Math.abs(d) > 2) { n.state = 'walking'; n.facing = Math.sign(d); n.x += n.facing * speed * dt; n.phase += dt * 7; }
+            else { n.state = 'working'; n.facing = off < 0 ? 1 : -1; n.swing += dt * 3; }
         }
     }
 

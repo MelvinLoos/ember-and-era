@@ -99,7 +99,7 @@ components:
 
 ## Overview
 
-The game is a printed player board from a worker-placement game, laid under a low-resolution pixel valley at warm dusk. The board carries every number and decision. The valley carries consequence: it greens or ashes with ecology, grows smoke or domes with the society path, and shows each worker walking to a site. The two never blur. The valley is drawn pixel by pixel into a small buffer and scaled with nearest-neighbour. The board is crisp vector print.
+The game is a printed player board from a worker-placement game, laid under a low-resolution pixel valley at warm dusk. The board carries every number and decision. The valley carries consequence: it greens or ashes with ecology, grows smoke or domes with the society path, and shows each worker as a small hazed figure on the meadow ridge behind the sites, while worker-slot discs in the soil cutaway mark each assignment. The two never blur. The valley is drawn pixel by pixel into a small buffer and scaled with nearest-neighbour. The board is crisp vector print.
 
 The valley art belongs to the side-on pixel-art builder genre the owner pinned. It takes the genre's traits (layered ridges with aerial haze, banded light, a cozy pace) and none of any specific game's assets. Its own signature is the earth cutaway under the ground line: soil strata, roots under living sites, river basins and foundations, with worker-slot discs printed into the soil.
 

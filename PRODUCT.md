@@ -24,7 +24,7 @@ At this stage, success means playtesters understand the loop without help, make 
 ## Operating Context
 - The game is a playtest prototype hosted on GitHub Pages at https://melvinloos.github.io/ember-and-era/. Playtesters reach it by link.
 - Sessions are short and happen in the browser.
-- The player sees the valley through a free-panning diorama camera with a minimap. There is no player avatar: the player directs NPC workers, who are visibly animated at their sites.
+- The player sees the valley through a free-panning diorama camera with a minimap. There is no player avatar: the player directs NPC workers, who animate as small figures along the background meadow ridge behind their sites; worker-slot discs in the soil cutaway mark each assignment.
 
 ## Capabilities and Constraints
 - **Resources:** Food, Wood, Stone, Clay and Bronze. Bronze comes from smiths and is needed for advanced upgrades and Era III wonders.
